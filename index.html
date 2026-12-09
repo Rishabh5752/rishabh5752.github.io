@@ -5,435 +5,690 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Rishabh Sharma</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     :root {
-      --paper:   #f3f4f1;
-      --surface: #ffffff;
-      --ink:     #16181d;
-      --graphite:#5a5f6b;
-      --muted:   #8a8e98;
-      --rule:    #dcded8;
-      --signal:  #2b47e0;
-      --signal-soft: #e8ecff;
-      color-scheme: light;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --paper:   #121418;
-        --surface: #1a1d22;
-        --ink:     #ecedea;
-        --graphite:#a6aab3;
-        --muted:   #767b85;
-        --rule:    #2b2e35;
-        --signal:  #93a5ff;
-        --signal-soft: #1e2440;
-        color-scheme: dark;
-      }
+      --bg:        #f7f5f0;
+      --card:      #ffffff;
+      --text:      #1a1a22;
+      --mid:       #52525e;
+      --light:     #9494a2;
+      --border:    #e4e0d8;
+      --link:      #2563eb;
+
+      --now:       #2563eb;
+      --bain:      #6d28d9;
+      --startup:   #ea580c;
+      --research:  #0d9488;
+      --edu:       #b45309;
+
+      --now-bg:    #eff6ff;
+      --bain-bg:   #f5f3ff;
+      --startup-bg:#fff7ed;
+      --research-bg:#f0fdfa;
+      --edu-bg:    #fffbeb;
     }
 
-    html { -webkit-text-size-adjust: 100%; }
     body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-    }
-    a { color: var(--signal); text-decoration: none; }
-    a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    a:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
-    strong { font-weight: 600; color: var(--ink); }
-
-    .page {
-      max-width: 1180px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      line-height: 1.75;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 4.5rem 3rem 6rem;
+      padding: 4.5rem 3rem 7rem;
+    }
+
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── HEADER ── */
+    header {
       display: grid;
-      grid-template-columns: 290px 1fr;
-      gap: 5.5rem;
-      align-items: start;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      padding-bottom: 3rem;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
     }
-
-    /* ── Sidebar ── */
-    .side { position: sticky; top: 4.5rem; }
-    .photo {
-      width: 84px; height: 84px;
-      border-radius: 6px;
-      overflow: hidden;
-      background: var(--rule);
-      margin-bottom: 1.6rem;
-    }
-    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .name {
-      font-size: 2.6rem;
-      font-weight: 700;
-      line-height: 1.02;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.7rem;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 500;
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
     }
-    .role { color: var(--graphite); font-size: 0.95rem; margin-bottom: 1.6rem; }
-    .about {
-      font-size: 0.98rem;
-      line-height: 1.65;
-      color: var(--graphite);
-      margin-bottom: 2rem;
+    .title-line {
+      font-size: 0.85rem;
+      color: var(--mid);
+      font-weight: 300;
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
-    .contact { list-style: none; font-size: 0.88rem; line-height: 2; }
-    .contact span { color: var(--graphite); }
+    .live-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--now);
+      display: inline-block;
+      animation: pulse 2s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(37,99,235,0.45); }
+      70%  { box-shadow: 0 0 0 7px rgba(37,99,235,0); }
+      100% { box-shadow: 0 0 0 0 rgba(37,99,235,0); }
+    }
+    @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
 
-    /* ── Main ── */
-    section { margin-bottom: 4.5rem; }
-    section:last-of-type { margin-bottom: 3rem; }
-    .sec-head {
+    .header-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 1.2rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--light);
+    }
+    .photo {
+      width: 115px; height: 115px;
+      border-radius: 50%;
+      background: var(--now-bg);
+      border: 2px solid #bfdbfe;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── ABOUT ── */
+    .about {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.08rem;
+      color: var(--mid);
+      line-height: 1.9;
+      margin-bottom: 3.5rem;
+      max-width: 680px;
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── BAIN INTRO ── */
+    .firm-intro {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 0.5rem 2rem;
       flex-wrap: wrap;
-      padding-bottom: 1rem;
-      border-bottom: 2px solid var(--ink);
+      gap: 0.5rem 2rem;
+      margin-bottom: 1.6rem;
     }
-    h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
-    .sec-note { font-size: 0.88rem; color: var(--graphite); max-width: 440px; }
+    .firm-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+    }
+    .firm-name span {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--mid);
+      margin-left: 0.6rem;
+    }
+    .firm-note {
+      font-size: 0.82rem;
+      color: var(--mid);
+      max-width: 460px;
+    }
+    .firm-note strong { color: var(--text); font-weight: 500; }
 
-    /* ── Project rows ── */
-    .proj {
+    /* ── PROJECT BLOCKS ── */
+    .projects {
       display: grid;
-      grid-template-columns: 1fr 170px;
-      gap: 1.4rem 3rem;
-      padding: 2.2rem 0;
-      border-bottom: 1px solid var(--rule);
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+      margin-bottom: 3.5rem;
     }
-    .proj-type { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.25rem; }
-    h3 {
-      font-size: 1.3rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      line-height: 1.25;
+    .project {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--bain);
+      border-radius: 8px;
+      padding: 1.5rem 1.7rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .project.featured {
+      grid-column: 1 / -1;
+      border-top-color: var(--now);
+    }
+    .project-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--light);
+      margin-bottom: 0.35rem;
+    }
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      line-height: 1.3;
       margin-bottom: 0.7rem;
     }
-    .proj.lead h3 { font-size: 1.75rem; letter-spacing: -0.025em; }
-    .proj-body { color: var(--graphite); font-size: 0.95rem; max-width: 64ch; }
-
-    .figures { display: flex; flex-direction: column; gap: 1.1rem; padding-top: 1.4rem; }
-    .fig-num {
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
+    .project.wide { grid-column: 1 / -1; }
+    .project.featured .project-body, .project.wide .project-body { max-width: 92ch; }
+    .project.featured .project-title { font-size: 1.45rem; }
+    .project-body {
+      font-size: 0.86rem;
+      color: var(--mid);
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+      max-width: 72ch;
     }
-    .proj.lead .fig-num { color: var(--signal); }
-    .fig-label { font-size: 0.78rem; color: var(--graphite); line-height: 1.35; margin-top: 0.25rem; }
+    .project-body strong { color: var(--text); font-weight: 500; }
 
-    /* Pipeline strip: the one bold device. Each step is a real stage of the system. */
-    .flow {
-      grid-column: 1 / -1;
-      list-style: none;
+    .metrics {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem 0;
-      font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+      gap: 0.8rem 2rem;
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+    }
+    .metric-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--bain);
+      line-height: 1.1;
+    }
+    .project.featured .metric-num { color: var(--now); font-size: 1.7rem; }
+    .metric-label {
       font-size: 0.72rem;
+      color: var(--light);
+      line-height: 1.4;
+      max-width: 15ch;
     }
-    .flow li { display: flex; align-items: center; }
-    .flow li + li::before {
-      content: '';
-      width: 22px; height: 1px;
-      background: var(--muted);
-      margin: 0 0.15rem 0 0.15rem;
-      flex-shrink: 0;
-    }
-    .flow li + li::after { content: none; }
-    .node {
-      border: 1px solid var(--rule);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 0.32rem 0.65rem;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-    .node.key { border-color: var(--signal); background: var(--signal-soft); color: var(--signal); }
-    .loop { color: var(--muted); margin-left: 0.6rem; white-space: nowrap; }
 
-    /* ── Research ── */
+
+    /* ── PROJECT INDEX ── */
+    .work { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 3.5rem; }
+    .work-row {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .work-stat {
+      padding: 1.4rem 1.4rem;
+      background: var(--bain-bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .work-row.lead .work-stat { background: var(--now-bg); }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--bain);
+    }
+    .work-row.lead .stat-num { color: var(--now); }
+    .stat-label { font-size: 0.74rem; color: var(--mid); line-height: 1.4; margin-top: 0.45rem; }
+    .work-main { padding: 1.3rem 1.7rem 1.1rem; }
+    .work-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.2rem 1rem;
+      margin-bottom: 0.35rem;
+    }
+    .work-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .work-kind { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--light); }
+    .work-crux { font-size: 0.88rem; color: var(--mid); line-height: 1.75; max-width: 78ch; }
+    .work-crux strong { color: var(--text); font-weight: 500; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.8rem; }
+    .work details { margin-top: 0.8rem; border-top: 1px dashed var(--border); padding-top: 0.6rem; }
+    .work summary {
+      cursor: pointer;
+      list-style: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--link);
+      width: fit-content;
+    }
+    .work summary::-webkit-details-marker { display: none; }
+    .work summary::before { content: '+ '; }
+    .work details[open] summary::before { content: '– '; }
+    .work summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+    .work details p { font-size: 0.82rem; color: var(--mid); line-height: 1.75; margin-top: 0.5rem; max-width: 78ch; }
+
+    /* ── STARTUP ── */
+    .startup-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--startup);
+      border-radius: 8px;
+      padding: 1.5rem 1.7rem 1.4rem;
+      margin-bottom: 3.5rem;
+    }
+    .startup-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.3rem 1rem;
+      margin-bottom: 0.7rem;
+    }
+    .startup-card .metric-num { color: var(--startup); }
+
+    /* ── RESEARCH / COMPETITIONS / INTERESTS ── */
+    .research-grid { display: flex; flex-direction: column; margin-bottom: 3.5rem; }
     .paper {
       display: grid;
       grid-template-columns: 130px 1fr;
-      gap: 0.4rem 2rem;
-      padding: 1.5rem 0;
-      border-bottom: 1px solid var(--rule);
+      gap: 1.5rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--border);
     }
-    .venue { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
-    .venue b { display: block; color: var(--ink); font-weight: 600; }
-    .paper h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
-    .paper p { color: var(--graphite); font-size: 0.92rem; max-width: 64ch; }
-
-    /* ── Skills + education ── */
-    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
-    .list { padding-top: 0.6rem; }
-    .row { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
-    .row-head { font-weight: 600; font-size: 0.95rem; }
-    .row-sub { font-size: 0.88rem; color: var(--graphite); }
-
-    footer { font-size: 0.8rem; color: var(--muted); }
-
-    /* ── Responsive ── */
-    @media (max-width: 960px) {
-      .page { grid-template-columns: 1fr; gap: 3.5rem; padding: 3rem 1.6rem 5rem; }
-      .side { position: static; max-width: 620px; }
+    .paper:first-child { border-top: 1px solid var(--border); }
+    .paper-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--research);
+      background: var(--research-bg);
+      border: 1px solid #99f6e4;
+      border-radius: 4px;
+      padding: 0.2rem 0.5rem;
+      text-align: center;
+      align-self: start;
+      margin-top: 0.1rem;
+      line-height: 1.4;
     }
-    @media (max-width: 640px) {
-      .page { padding: 2.4rem 1.2rem 4rem; }
-      .name { font-size: 2.2rem; }
-      .proj { grid-template-columns: 1fr; padding: 1.8rem 0; }
-      .figures { flex-direction: row; flex-wrap: wrap; gap: 1rem 1.8rem; padding-top: 0; }
-      .flow li + li::before { width: 12px; }
-      .paper { grid-template-columns: 1fr; }
-      .duo { grid-template-columns: 1fr; gap: 3rem; }
+    .paper-tag.win      { color: var(--now);     background: var(--now-bg);     border-color: #bfdbfe; }
+    .paper-tag.interest { color: var(--startup); background: var(--startup-bg); border-color: #fed7aa; }
+    .paper-title { font-size: 0.87rem; font-weight: 500; margin-bottom: 0.25rem; }
+    .paper-body { font-size: 0.81rem; color: var(--mid); line-height: 1.7; }
+
+    /* ── SKILLS + EDUCATION ── */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3.5rem;
+    }
+    .skill-group { margin-bottom: 1rem; }
+    .skill-cat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--light);
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.05em;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .stag {
+      font-size: 0.75rem;
+      color: var(--mid);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.15rem 0.55rem;
+    }
+    .edu-item { margin-bottom: 1.2rem; }
+    .edu-degree { font-size: 0.87rem; font-weight: 500; }
+    .edu-school { font-size: 0.78rem; color: var(--mid); margin-bottom: 0.15rem; }
+    .edu-note {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--edu);
+      background: var(--edu-bg);
+      border: 1px solid #fde68a;
+      border-radius: 4px;
+      padding: 0.1rem 0.5rem;
+      display: inline-block;
+    }
+
+    .skills-block, .edu-block { margin-bottom: 3.5rem; }
+    .skills-block { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2rem; }
+    .skills-block .section-label { grid-column: 1 / -1; }
+    .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem 2rem; }
+    .edu-grid .edu-item { margin-bottom: 0; }
+    @media (max-width: 760px) {
+      .skills-block, .edu-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--light);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 760px) {
+      .projects { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .work-row { grid-template-columns: 1fr; }
+      .work-stat { border-right: none; border-bottom: 1px solid var(--border); flex-direction: row; justify-content: flex-start; align-items: baseline; gap: 0.8rem; padding: 1rem 1.2rem; }
+      .stat-label { margin-top: 0; }
+      .work-main { padding: 1.1rem 1.2rem 1rem; }
+      body { padding: 2.5rem 1.2rem 5rem; }
+      header { grid-template-columns: 1fr; }
+      .photo { width: 90px; height: 90px; }
+      .project, .startup-card { padding: 1.3rem 1.2rem; }
+      .paper { grid-template-columns: 1fr; gap: 0.4rem; }
+      .paper-tag { justify-self: start; }
+      .bottom-grid { grid-template-columns: 1fr; gap: 2rem; }
+      footer { flex-direction: column; }
     }
   </style>
 </head>
 <body>
-<div class="page">
 
-  <!-- SIDEBAR -->
-  <aside class="side">
-    <div class="photo"><img src="photo.jpeg" alt="Rishabh Sharma"></div>
-    <h1 class="name">Rishabh Sharma</h1>
-    <p class="role">GenAI and ML, Bain and Company</p>
-    <p class="about">
-      I build GenAI systems that work at scale. My path has taken me from founding a NITI Aayog backed
-      EV startup, to publishing NLP research, to shipping production AI products at Bain and Company.
-      I am drawn to problems where rigorous engineering meets genuinely messy real-world data.
+  <!-- HEADER -->
+  <header>
+    <div>
+      <h1 class="name">Rishabh Sharma</h1>
+      <p class="title-line">
+        <span class="live-dot"></span>
+        Bain and Company &nbsp;·&nbsp; GenAI and ML
+      </p>
+      <div class="header-links">
+        <a href="mailto:rsharma5752@gmail.com">rsharma5752@gmail.com</a>
+        <a href="https://www.linkedin.com/in/rishabh-sharma-924b32212/" target="_blank">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=7yLekw0AAAAJ&hl=en" target="_blank">Google Scholar</a>
+        <span>+91 98716 49498</span>
+        <span>Gurugram, India</span>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="photo.jpeg" alt="Rishabh Sharma">
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <p class="about">
+    I build GenAI systems that work at scale. My path has taken me from founding a NITI Aayog backed
+    EV startup, to publishing NLP research, to shipping production AI products
+    at Bain and Company. I am drawn to problems where rigorous engineering meets genuinely messy
+    real-world data.
+  </p>
+
+  <!-- BAIN PROJECTS -->
+  <div class="section-label">Work at Bain</div>
+
+  <div class="firm-intro">
+    <p class="firm-name">Bain and Company <span>Gurugram</span></p>
+    <p class="firm-note">Data Strategy and AI Governance team, promoted within two years. Rated in the <strong>top 3% globally</strong>.</p>
+  </div>
+
+  <div class="work">
+
+    <!-- BENCHMARKING PLATFORM -->
+    <article class="work-row lead">
+      <div class="work-stat">
+        <p class="stat-num">97%</p>
+        <p class="stat-label">extraction accuracy, vs ~65% for other firm tools</p>
+      </div>
+      <div class="work-main">
+        <div class="work-head">
+          <h2 class="work-title">GenAI benchmarking platform</h2>
+          <span class="work-kind">Internal GenAI product</span>
+        </div>
+        <p class="work-crux">Pulls benchmarking data out of 35k+ PowerPoint decks by reverse-engineering the file format instead of using OCR. Grew from a one-week MVP into one of Bain’s <strong>top 5 CEO-sponsored AI initiatives</strong>.</p>
+        <div class="chips"><span class="stag">PPT binary parsing</span><span class="stag">GenAI</span><span class="stag">Azure</span></div>
+        <details>
+          <summary>Impact</summary>
+          <p>Deployed across 10+ global practices with buy-in from the CTO and senior AI leadership. Cut data-asset build time from 60 to 15 days and led to dedicated hiring of 7 full-time employees.</p>
+        </details>
+      </div>
+    </article>
+
+    <!-- EXCELGPT -->
+    <article class="work-row">
+      <div class="work-stat">
+        <p class="stat-num">~80%</p>
+        <p class="stat-label">less manual survey analysis time</p>
+      </div>
+      <div class="work-main">
+        <div class="work-head">
+          <h2 class="work-title">ExcelGPT</h2>
+          <span class="work-kind">Multi-agent AI</span>
+        </div>
+        <p class="work-crux">An agentic app that answers plain-English questions about complex, multi-sheet Excel files.</p>
+        <div class="chips"><span class="stag">Multi-LLM pipeline</span><span class="stag">DuckDB</span><span class="stag">Text-to-SQL</span></div>
+        <details>
+          <summary>How it works</summary>
+          <p>Classifies columns and maps cross-sheet formula dependencies, then routes each query through intent classification, table pruning and DuckDB SQL generation, repairing failed SQL automatically.</p>
+        </details>
+      </div>
+    </article>
+
+    <!-- GOVERNANCE -->
+    <article class="work-row">
+      <div class="work-stat">
+        <p class="stat-num">200+</p>
+        <p class="stat-label">products assessed</p>
+      </div>
+      <div class="work-main">
+        <div class="work-head">
+          <h2 class="work-title">Data governance platform</h2>
+          <span class="work-kind">AI governance</span>
+        </div>
+        <p class="work-crux">Checks every product against firm-wide AI and data governance standards and writes a personalised summary of its gaps and fixes.</p>
+        <div class="chips"><span class="stag">GenAI</span><span class="stag">Responsible AI</span></div>
+        <details>
+          <summary>Background</summary>
+          <p>The product-level standards were defined with Bain’s AI and Data Governance leadership, work that also fed into Bain’s Responsible AI Policy.</p>
+        </details>
+      </div>
+    </article>
+
+    <!-- BENCHMARKING CHATBOT -->
+    <article class="work-row">
+      <div class="work-stat">
+        <p class="stat-num">15+ hrs</p>
+        <p class="stat-label">saved per practice, every week</p>
+      </div>
+      <div class="work-main">
+        <div class="work-head">
+          <h2 class="work-title">Benchmarking chatbot</h2>
+          <span class="work-kind">Multi-agent AI</span>
+        </div>
+        <p class="work-crux">Lets financial services teams move between high-level analysis and granular KPIs without losing context, by modelling the KPI hierarchy as a <strong>directed graph</strong> that a router agent traverses.</p>
+        <div class="chips"><span class="stag">Router agent</span><span class="stag">Hybrid search</span><span class="stag">Azure AI Search</span></div>
+        <details>
+          <summary>How it works</summary>
+          <p>An LLM-powered router agent walks the KPI graph based on user intent. Retrieval combines Azure AI Search embeddings with semantic re-ranking, and a few-shot agent maps natural-language questions to the right KPIs. Piloted with Financial Services, Performance Improvement and Healthcare teams across Europe, the Middle East and North America.</p>
+        </details>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- STARTUP -->
+  <div class="section-label">Startup</div>
+  <article class="startup-card">
+    <div class="startup-head">
+      <h2 class="project-title" style="margin-bottom:0">SelectricGo <span class="firm-name"><span>Co-Founder and CEO, Delhi</span></span></h2>
+      <p class="project-kicker">Apr 2021 – Dec 2023</p>
+    </div>
+    <p class="project-body">
+      An AI-enabled EV startup that aggregated live data from charging stations across India, built a proprietary live-traffic sensing system (patent filed), and developed an in-house route optimizer tailored to individual EV specs. Incubated at AIC Sangam, a cleantech incubator under NITI Aayog, with a MathWorks technology partnership to deploy our EV routing. Reached the top 10% of Y Combinator applicants and secured a $7,000 Government of India grant, leading a 15-member team across product, tech and marketing.
     </p>
-    <ul class="contact">
-      <li><a href="mailto:rsharma5752@gmail.com">rsharma5752@gmail.com</a></li>
-      <li><a href="https://www.linkedin.com/in/rishabh-sharma-924b32212/" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://scholar.google.com/citations?user=7yLekw0AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
-      <li><span>+91 98716 49498</span></li>
-      <li><span>Gurugram, India</span></li>
-    </ul>
-  </aside>
+    <div class="metrics">
+      <div><p class="metric-num">2,300+</p><p class="metric-label">charging points onboarded</p></div>
+      <div><p class="metric-num">1,500+</p><p class="metric-label">monthly users</p></div>
+      <div><p class="metric-num">Top 10%</p><p class="metric-label">Y Combinator applicants</p></div>
+    </div>
+  </article>
 
-  <main>
-
-    <!-- BAIN -->
-    <section>
-      <div class="sec-head">
-        <h2>Work at Bain</h2>
-        <p class="sec-note">Data Strategy and AI Governance team, Gurugram. Promoted within two years and rated in the <strong>top 3% globally</strong>.</p>
+  <!-- EDUCATION -->
+  <div class="edu-block">
+      <div class="section-label">Education</div>
+      <div class="edu-grid">
+      <div class="edu-item">
+        <p class="edu-degree">B.Tech, Electrical Engineering</p>
+        <p class="edu-school">Delhi Technological University, 2020 – 2024</p>
+        <span class="edu-note">8.25 / 10 CGPA &nbsp;·&nbsp; WES 3.77 / 4.00 &nbsp;·&nbsp; Highest thesis grade in dept.</span>
       </div>
-
-      <article class="proj lead">
-        <div>
-          <p class="proj-type">Internal GenAI product</p>
-          <h3>GenAI benchmarking platform</h3>
-          <p class="proj-body">
-            An internal GenAI product for benchmarking data extraction. Taken from a one-week MVP to one of the firm’s <strong>top 5 CEO-sponsored AI-forward initiatives</strong>, with buy-in from the CTO and senior AI leadership. Instead of OCR, the pipeline reverse-engineers PPT binary files, so it reads data reliably however complex the deck. Deployed on Azure across 10+ global practices, it cut data-asset build time from 60 to 15 days across 35k+ decks and led to dedicated hiring of 7 full-time employees.
-          </p>
-        </div>
-        <div class="figures">
-          <div><p class="fig-num">97%</p><p class="fig-label">accuracy, vs ~65% for other firm tools</p></div>
-          <div><p class="fig-num">75%</p><p class="fig-label">faster data-asset builds</p></div>
-          <div><p class="fig-num">35k+</p><p class="fig-label">decks processed</p></div>
-          <div><p class="fig-num">10+</p><p class="fig-label">global practices</p></div>
-        </div>
-        <ol class="flow" aria-label="How it works">
-          <li><span class="node">PPT deck</span></li>
-          <li><span class="node key">Binary parse, no OCR</span></li>
-          <li><span class="node">Structured data</span></li>
-          <li><span class="node">Benchmark data asset</span></li>
-        </ol>
-      </article>
-
-      <article class="proj">
-        <div>
-          <p class="proj-type">Multi-agent AI</p>
-          <h3>ExcelGPT</h3>
-          <p class="proj-body">
-            An agentic GenAI app that lets users interrogate complex Excel files in plain English. A multi-LLM pipeline classifies columns, maps cross-sheet formula dependencies, and routes queries through intent classification, table pruning and DuckDB SQL generation with automatic self-repair.
-          </p>
-        </div>
-        <div class="figures">
-          <div><p class="fig-num">~80%</p><p class="fig-label">less manual survey analysis time</p></div>
-        </div>
-        <ol class="flow" aria-label="How it works">
-          <li><span class="node">Plain-English query</span></li>
-          <li><span class="node">Intent classification</span></li>
-          <li><span class="node">Table pruning</span></li>
-          <li><span class="node">DuckDB SQL</span></li>
-          <li><span class="node key">Self-repair</span><span class="loop">↺ retries SQL</span></li>
-        </ol>
-      </article>
-
-      <article class="proj">
-        <div>
-          <p class="proj-type">AI governance</p>
-          <h3>Data governance platform</h3>
-          <p class="proj-body">
-            Built on firm-wide, product-level AI and data governance standards defined with Bain’s AI and Data Governance leadership, work that also fed into <strong>Bain’s Responsible AI Policy</strong>. The GenAI-driven platform assesses each product against those standards, surfaces gaps and remediations, and writes a personalised summary for every product.
-          </p>
-        </div>
-        <div class="figures">
-          <div><p class="fig-num">200+</p><p class="fig-label">products assessed</p></div>
-        </div>
-        <ol class="flow" aria-label="How it works">
-          <li><span class="node">Governance standards</span></li>
-          <li><span class="node">Product</span></li>
-          <li><span class="node key">Assess against standards</span></li>
-          <li><span class="node">Gaps and remediations</span></li>
-          <li><span class="node">Personalised summary</span></li>
-        </ol>
-      </article>
-
-      <article class="proj">
-        <div>
-          <p class="proj-type">Multi-agent AI</p>
-          <h3>Benchmarking chatbot</h3>
-          <p class="proj-body">
-            A multi-agent GenAI system for financial services benchmarking that changes how users navigate complex KPI hierarchies. Instead of static JSON structures, the domain is modelled as a <strong>directed graph</strong> that an LLM-powered Router Agent traverses based on user intent, so users can move between high-level financial analysis and granular KPIs without losing context. Retrieval runs on a hybrid search pipeline using Azure AI Search embeddings with semantic re-ranking, while a specialised agent maps natural-language queries to the right KPIs through few-shot prompting. Piloted with Financial Services, Performance Improvement and Healthcare stakeholders across Europe, the Middle East and North America.
-          </p>
-        </div>
-        <div class="figures">
-          <div><p class="fig-num">15+ hrs</p><p class="fig-label">saved per practice, weekly</p></div>
-          <div><p class="fig-num">3</p><p class="fig-label">regions piloted</p></div>
-        </div>
-        <ol class="flow" aria-label="How it works">
-          <li><span class="node">User intent</span></li>
-          <li><span class="node key">Router agent</span></li>
-          <li><span class="node">KPI graph traversal</span></li>
-          <li><span class="node">Few-shot KPI mapping</span></li>
-          <li><span class="node">Hybrid search and re-rank</span></li>
-        </ol>
-      </article>
-    </section>
-
-    <!-- STARTUP -->
-    <section>
-      <div class="sec-head">
-        <h2>Startup</h2>
-        <p class="sec-note">Co-Founder and CEO, Delhi. Apr 2021 to Dec 2023.</p>
+      <div class="edu-item">
+        <p class="edu-degree">CBSE Class XII</p>
+        <p class="edu-school">Kendriya Vidyalaya Arjangarh, Delhi, 2019</p>
+        <span class="edu-note">93.50% &nbsp;·&nbsp; Top 1% JEE Maths, top 3% overall (1.2M+ candidates)</span>
       </div>
-      <article class="proj">
-        <div>
-          <p class="proj-type">AI-enabled EV routing</p>
-          <h3>SelectricGo</h3>
-          <p class="proj-body">
-            An AI-enabled EV startup that aggregated live data from charging stations across India, built a proprietary live-traffic sensing system (patent filed), and developed an in-house route optimizer tailored to individual EV specs. Incubated at AIC Sangam, a cleantech incubator under NITI Aayog, with a MathWorks technology partnership to deploy our EV routing. Reached the top 10% of Y Combinator applicants and secured a $7,000 Government of India grant, leading a 15-member team across product, tech and marketing.
-          </p>
-        </div>
-        <div class="figures">
-          <div><p class="fig-num">2,300+</p><p class="fig-label">charging points onboarded</p></div>
-          <div><p class="fig-num">1,500+</p><p class="fig-label">monthly users</p></div>
-          <div><p class="fig-num">Top 10%</p><p class="fig-label">of Y Combinator applicants</p></div>
-        </div>
-        <ol class="flow" aria-label="How it works">
-          <li><span class="node">Live charger data</span></li>
-          <li><span class="node key">Traffic sensing, patent filed</span></li>
-          <li><span class="node">EV-specific route optimizer</span></li>
-        </ol>
-      </article>
-    </section>
+      <div class="edu-item">
+        <p class="edu-degree">CBSE Class X</p>
+        <p class="edu-school">Kendriya Vidyalaya Arjangarh, Delhi, 2017</p>
+        <span class="edu-note">10 / 10 CGPA &nbsp;·&nbsp; Top 0.1% nationally, All India merit certificate</span>
+      </div>
+      </div>
+  </div>
 
-    <!-- RESEARCH -->
-    <section>
-      <div class="sec-head"><h2>Research</h2></div>
-
-      <div class="paper">
-        <p class="venue"><b>CODE AI ’24</b>B.Tech thesis, DTU</p>
-        <div>
-          <h3>Mental Health Assessment through Multi-Modal Data using AI</h3>
-          <p>Hierarchical Attention Network combining transcript, audio, and video signals from the DAIC-WOZ clinical dataset to detect depression. Awarded an A+, the highest grade in the department.</p>
+  <!-- SKILLS -->
+  <div class="skills-block">
+      <div class="section-label">Skills</div>
+      <div class="skill-group">
+        <p class="skill-cat">Languages</p>
+        <div class="skill-tags">
+          <span class="stag">Python</span>
+          <span class="stag">SQL</span>
+          <span class="stag">Java</span>
+          <span class="stag">C++</span>
         </div>
       </div>
-
-      <div class="paper">
-        <p class="venue"><b>In-CACCT ’24</b>Biometrics Lab, DTU</p>
-        <div>
-          <h3>A Study on Robustness of NLP Models</h3>
-          <p>Developed BEACOMP, an adversarial machine learning attack built with TextAttack, that dropped accuracy across five NLP models from 97.16% to 1.91%, exposing significant brittleness in widely-used pipelines.</p>
+      <div class="skill-group">
+        <p class="skill-cat">AI / ML</p>
+        <div class="skill-tags">
+          <span class="stag">Agentic AI</span>
+          <span class="stag">Multi-Agent Systems</span>
+          <span class="stag">LangGraph</span>
+          <span class="stag">RAG</span>
+          <span class="stag">Vector Search</span>
+          <span class="stag">LLM Evaluation</span>
+          <span class="stag">Prompt Engineering</span>
+          <span class="stag">Deep Learning</span>
+          <span class="stag">NLP</span>
+          <span class="stag">PyTorch</span>
         </div>
       </div>
-
-      <div class="paper">
-        <p class="venue"><b>IATMSI ’25</b>DSM, Delhi</p>
-        <div>
-          <h3>Twitter Sentiment Analysis of the EV Industry in India using NLP</h3>
-          <p>Used Tweepy and NLP sentiment models to map how Indians talk about EVs in real time, tracking perception across charging infrastructure, pricing, and range.</p>
+      <div class="skill-group">
+        <p class="skill-cat">Data and Cloud</p>
+        <div class="skill-tags">
+          <span class="stag">Azure</span>
+          <span class="stag">AWS</span>
+          <span class="stag">Databricks</span>
+          <span class="stag">Snowflake</span>
+          <span class="stag">Tableau</span>
+          <span class="stag">Alteryx</span>
+          <span class="stag">CI/CD</span>
         </div>
       </div>
-    </section>
+  </div>
 
-    <!-- COMPETITIONS -->
-    <section>
-      <div class="sec-head"><h2>Competitions</h2></div>
-      <div class="paper">
-        <p class="venue"><b>MIT, USA</b>2025</p>
-        <div>
-          <h3>MIT Policy Hackathon, 1st place globally</h3>
-          <p>Won first place among 100+ teams with an energy policy framework that cut homeowner payback from 25.4 to 18.8 years.</p>
-        </div>
-      </div>
-    </section>
+  <!-- RESEARCH -->
+  <div class="section-label">Research</div>
+  <div class="research-grid">
 
-    <!-- SKILLS + EDUCATION -->
-    <section class="duo">
+    <div class="paper">
+      <div class="paper-tag">CODE AI '24<br>B.Tech Thesis<br>DTU</div>
       <div>
-        <div class="sec-head"><h2>Skills</h2></div>
-        <div class="list">
-          <div class="row"><p class="row-head">Languages</p><p class="row-sub">Python, SQL, Java, C++</p></div>
-          <div class="row"><p class="row-head">AI and ML</p><p class="row-sub">Agentic AI, Multi-Agent Systems, LangGraph, RAG, Vector Search, LLM Evaluation, Prompt Engineering, Deep Learning, NLP, PyTorch</p></div>
-          <div class="row"><p class="row-head">Data and cloud</p><p class="row-sub">Azure, AWS, Databricks, Snowflake, Tableau, Alteryx, CI/CD</p></div>
-        </div>
+        <p class="paper-title">Mental Health Assessment through Multi-Modal Data using AI</p>
+        <p class="paper-body">Hierarchical Attention Network combining transcript, audio, and video signals from the DAIC-WOZ clinical dataset to detect depression. Awarded an A+, the highest grade in the department.</p>
       </div>
+    </div>
+
+    <div class="paper">
+      <div class="paper-tag">In-CACCT '24<br>Biometrics Lab<br>DTU</div>
       <div>
-        <div class="sec-head"><h2>Education</h2></div>
-        <div class="list">
-          <div class="row">
-            <p class="row-head">B.Tech, Electrical Engineering</p>
-            <p class="row-sub">Delhi Technological University, 2020 to 2024</p>
-            <p class="row-sub">8.25/10 CGPA, WES 3.77/4.00. Highest thesis grade in the department.</p>
-          </div>
-          <div class="row">
-            <p class="row-head">CBSE Class XII</p>
-            <p class="row-sub">Kendriya Vidyalaya Arjangarh, Delhi, 2019</p>
-            <p class="row-sub">93.50%. Top 1% in JEE Maths, top 3% overall (1.2M+ candidates).</p>
-          </div>
-          <div class="row">
-            <p class="row-head">CBSE Class X</p>
-            <p class="row-sub">Kendriya Vidyalaya Arjangarh, Delhi, 2017</p>
-            <p class="row-sub">10/10 CGPA. Top 0.1% nationally, All India merit certificate.</p>
-          </div>
-        </div>
+        <p class="paper-title">A Study on Robustness of NLP Models</p>
+        <p class="paper-body">Developed BEACOMP, an adversarial machine learning attack built with TextAttack, that dropped accuracy across five NLP models from 97.16% to 1.91%, exposing significant brittleness in widely-used pipelines.</p>
       </div>
-    </section>
+    </div>
 
-    <!-- INTERESTS -->
-    <section>
-      <div class="sec-head"><h2>Interests and community</h2></div>
-      <div class="paper">
-        <p class="venue"><b>Performing arts</b></p>
-        <div>
-          <p>6 national-level and 15 state-level competitions in Indian classical dance and Djembe, a West African drum. Part of Bain’s dance crew and a former member of the DTU dance society.</p>
-        </div>
+    <div class="paper">
+      <div class="paper-tag">IATMSI '25<br>DSM, Delhi</div>
+      <div>
+        <p class="paper-title">Twitter Sentiment Analysis of the EV Industry in India using NLP</p>
+        <p class="paper-body">Used Tweepy and NLP sentiment models to map how Indians talk about EVs in real time, tracking perception across charging infrastructure, pricing, and range.</p>
       </div>
-      <div class="paper">
-        <p class="venue"><b>Sport and civics</b></p>
-        <div>
-          <p>Represented my school in regional table tennis, and took part in the Youth Parliament program for 4 years.</p>
-        </div>
+    </div>
+
+  </div>
+
+  <!-- COMPETITIONS -->
+  <div class="section-label">Competitions</div>
+  <div class="research-grid">
+    <div class="paper">
+      <div class="paper-tag win">MIT, USA<br>2025</div>
+      <div>
+        <p class="paper-title">MIT Policy Hackathon, 1st place globally</p>
+        <p class="paper-body">Won first place among 100+ teams with an energy policy framework that cut homeowner payback from 25.4 to 18.8 years.</p>
       </div>
-    </section>
+    </div>
+    <div class="paper">
+      <div class="paper-tag win">Microsoft and EO<br>2022</div>
+      <div>
+        <p class="paper-title">Microsoft Startup Weekend and Entrepreneurs’ Organization</p>
+        <p class="paper-body">1st runner-up at Startup Weekend DTU, and top 10 of 200 at the Entrepreneurs’ Organization Global Student Entrepreneur Awards.</p>
+      </div>
+    </div>
+  </div>
 
-    <footer>Last updated December 2026</footer>
-  </main>
+  <!-- INTERESTS -->
+  <div class="section-label">Interests and community</div>
+  <div class="research-grid">
+    <div class="paper">
+      <div class="paper-tag interest">Performing arts</div>
+      <div>
+        <p class="paper-body">6 national-level and 15 state-level competitions in Indian classical dance and Djembe, a West African drum. Part of Bain’s dance crew and a former member of the DTU dance society.</p>
+      </div>
+    </div>
+    <div class="paper">
+      <div class="paper-tag interest">Sport and civics</div>
+      <div>
+        <p class="paper-body">Represented my school in regional table tennis, and took part in the Youth Parliament program for 4 years.</p>
+      </div>
+    </div>
+  </div>
 
-</div>
+  <!-- FOOTER -->
+  <footer>
+    <span>Rishabh Sharma &nbsp;·&nbsp; Gurugram, India</span>
+    <span>Last updated December 2026</span>
+  </footer>
+
 </body>
 </html>
