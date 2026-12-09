@@ -49,8 +49,8 @@
     /* ── HEADER ── */
     header {
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 2rem;
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 2rem 2.5rem;
       align-items: center;
       padding-bottom: 3rem;
       margin-bottom: 3rem;
@@ -108,11 +108,12 @@
     /* ── ABOUT ── */
     .about {
       font-family: 'Playfair Display', serif;
-      font-size: 1.08rem;
+      font-size: 1rem;
       color: var(--mid);
-      line-height: 1.9;
-      margin-bottom: 3.5rem;
-      max-width: 680px;
+      line-height: 1.8;
+      margin: 0;
+      padding-left: 2.5rem;
+      border-left: 1px solid var(--border);
     }
 
     /* ── SECTION LABEL ── */
@@ -380,6 +381,76 @@
       .skills-block, .edu-grid { grid-template-columns: 1fr; }
     }
 
+
+    /* ── SPACE USE ── */
+    .work-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 200px;
+      grid-template-areas: "head head" "crux chips" "det det";
+      column-gap: 2.5rem;
+    }
+    .work-head { grid-area: head; }
+    .work-crux { grid-area: crux; max-width: none; }
+    .work .chips { grid-area: chips; margin-top: 0.2rem; align-content: flex-start; justify-content: flex-end; }
+    .work details { grid-area: det; }
+
+    .startup-card { display: grid; grid-template-columns: minmax(0, 1fr) 200px; column-gap: 2.5rem; }
+    .startup-head { grid-column: 1 / -1; }
+    .startup-card .project-body { margin-bottom: 0; max-width: none; }
+    .startup-card .metrics {
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 0;
+      padding: 0 0 0 1.5rem;
+      border-top: none;
+      border-left: 1px dashed var(--border);
+    }
+
+
+    @media (max-width: 860px) {
+      header { grid-template-columns: auto 1fr; }
+      .about { grid-column: 1 / -1; padding-left: 0; border-left: none; }
+      .work-main, .startup-card { grid-template-columns: 1fr; grid-template-areas: "head" "crux" "chips" "det"; }
+      .work .chips { justify-content: flex-start; margin-top: 0.8rem; }
+      .startup-card .metrics { flex-direction: row; border-left: none; border-top: 1px dashed var(--border); padding: 1rem 0 0; margin-top: 1rem; }
+    }
+
+    /* ── GENERIC CARDS ── */
+    .card-grid { display: grid; gap: 1rem; margin-bottom: 3.5rem; }
+    .card-grid.three { grid-template-columns: repeat(3, 1fr); }
+    .card-stack { display: flex; flex-direction: column; gap: 1rem; }
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; margin-bottom: 3.5rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .card-stack .card { flex: 1; }
+    .duo > div { display: flex; flex-direction: column; }
+    .duo .card-stack { flex: 1; }
+    .card.edu      { border-top-color: var(--edu); }
+    .card.skill    { border-top-color: var(--bain); }
+    .card.research { border-top-color: var(--research); }
+    .card.win      { border-top-color: var(--now); }
+    .card.interest { border-top-color: var(--startup); }
+    .card-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--light); }
+    .card-title { font-size: 0.92rem; font-weight: 500; color: var(--text); line-height: 1.45; }
+    .card-sub { font-size: 0.8rem; color: var(--mid); }
+    .card-body { font-size: 0.81rem; color: var(--mid); line-height: 1.7; }
+    .card .paper-tag { align-self: flex-start; text-align: left; margin: 0 0 0.3rem; }
+    .card.skill .skill-tags { margin-top: 0.4rem; }
+    @media (max-width: 860px) {
+      .card-grid.three { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .card-grid.three, .duo { grid-template-columns: 1fr; }
+    }
+
     /* ── FOOTER ── */
     footer {
       border-top: 1px solid var(--border);
@@ -419,7 +490,10 @@
 
   <!-- HEADER -->
   <header>
-    <div>
+    <div class="photo">
+      <img src="photo.jpeg" alt="Rishabh Sharma">
+    </div>
+    <div class="ident">
       <h1 class="name">Rishabh Sharma</h1>
       <p class="title-line">
         <span class="live-dot"></span>
@@ -433,18 +507,13 @@
         <span>Gurugram, India</span>
       </div>
     </div>
-    <div class="photo">
-      <img src="photo.jpeg" alt="Rishabh Sharma">
-    </div>
+    <p class="about">
+      I build GenAI systems that work at scale. My path has taken me from founding a NITI Aayog backed
+      EV startup, to publishing NLP research, to shipping production AI products
+      at Bain and Company. I am drawn to problems where rigorous engineering meets genuinely messy
+      real-world data.
+    </p>
   </header>
-
-  <!-- ABOUT -->
-  <p class="about">
-    I build GenAI systems that work at scale. My path has taken me from founding a NITI Aayog backed
-    EV startup, to publishing NLP research, to shipping production AI products
-    at Bain and Company. I am drawn to problems where rigorous engineering meets genuinely messy
-    real-world data.
-  </p>
 
   <!-- BAIN PROJECTS -->
   <div class="section-label">Work at Bain</div>
@@ -556,130 +625,99 @@
   </article>
 
   <!-- EDUCATION -->
-  <div class="edu-block">
-      <div class="section-label">Education</div>
-      <div class="edu-grid">
-      <div class="edu-item">
-        <p class="edu-degree">B.Tech, Electrical Engineering</p>
-        <p class="edu-school">Delhi Technological University, 2020 – 2024</p>
-        <span class="edu-note">8.25 / 10 CGPA &nbsp;·&nbsp; WES 3.77 / 4.00 &nbsp;·&nbsp; Highest thesis grade in dept.</span>
-      </div>
-      <div class="edu-item">
-        <p class="edu-degree">CBSE Class XII</p>
-        <p class="edu-school">Kendriya Vidyalaya Arjangarh, Delhi, 2019</p>
-        <span class="edu-note">93.50% &nbsp;·&nbsp; Top 1% JEE Maths, top 3% overall (1.2M+ candidates)</span>
-      </div>
-      <div class="edu-item">
-        <p class="edu-degree">CBSE Class X</p>
-        <p class="edu-school">Kendriya Vidyalaya Arjangarh, Delhi, 2017</p>
-        <span class="edu-note">10 / 10 CGPA &nbsp;·&nbsp; Top 0.1% nationally, All India merit certificate</span>
-      </div>
-      </div>
+  <div class="section-label">Education</div>
+  <div class="card-grid three">
+    <div class="card edu">
+      <p class="card-meta">2020 – 2024</p>
+      <p class="card-title">B.Tech, Electrical Engineering</p>
+      <p class="card-sub">Delhi Technological University</p>
+      <p class="card-body">8.25 / 10 CGPA, WES-evaluated 3.77 / 4.00. Highest thesis grade in the department.</p>
+    </div>
+    <div class="card edu">
+      <p class="card-meta">2019</p>
+      <p class="card-title">CBSE Class XII</p>
+      <p class="card-sub">Kendriya Vidyalaya Arjangarh, Delhi</p>
+      <p class="card-body">93.50%. Top 1% in JEE Maths and top 3% overall among 1.2M+ candidates.</p>
+    </div>
+    <div class="card edu">
+      <p class="card-meta">2017</p>
+      <p class="card-title">CBSE Class X</p>
+      <p class="card-sub">Kendriya Vidyalaya Arjangarh, Delhi</p>
+      <p class="card-body">10 / 10 CGPA. Top 0.1% nationally, with an All India merit certificate.</p>
+    </div>
   </div>
 
   <!-- SKILLS -->
-  <div class="skills-block">
-      <div class="section-label">Skills</div>
-      <div class="skill-group">
-        <p class="skill-cat">Languages</p>
-        <div class="skill-tags">
-          <span class="stag">Python</span>
-          <span class="stag">SQL</span>
-          <span class="stag">Java</span>
-          <span class="stag">C++</span>
-        </div>
+  <div class="section-label">Skills</div>
+  <div class="card-grid three">
+    <div class="card skill">
+      <p class="card-title">Languages</p>
+      <div class="skill-tags">
+        <span class="stag">Python</span><span class="stag">SQL</span><span class="stag">Java</span><span class="stag">C++</span>
       </div>
-      <div class="skill-group">
-        <p class="skill-cat">AI / ML</p>
-        <div class="skill-tags">
-          <span class="stag">Agentic AI</span>
-          <span class="stag">Multi-Agent Systems</span>
-          <span class="stag">LangGraph</span>
-          <span class="stag">RAG</span>
-          <span class="stag">Vector Search</span>
-          <span class="stag">LLM Evaluation</span>
-          <span class="stag">Prompt Engineering</span>
-          <span class="stag">Deep Learning</span>
-          <span class="stag">NLP</span>
-          <span class="stag">PyTorch</span>
-        </div>
+    </div>
+    <div class="card skill">
+      <p class="card-title">AI / ML</p>
+      <div class="skill-tags">
+        <span class="stag">Agentic AI</span><span class="stag">Multi-Agent Systems</span><span class="stag">LangGraph</span><span class="stag">RAG</span><span class="stag">Vector Search</span><span class="stag">LLM Evaluation</span><span class="stag">Prompt Engineering</span><span class="stag">Deep Learning</span><span class="stag">NLP</span><span class="stag">PyTorch</span>
       </div>
-      <div class="skill-group">
-        <p class="skill-cat">Data and Cloud</p>
-        <div class="skill-tags">
-          <span class="stag">Azure</span>
-          <span class="stag">AWS</span>
-          <span class="stag">Databricks</span>
-          <span class="stag">Snowflake</span>
-          <span class="stag">Tableau</span>
-          <span class="stag">Alteryx</span>
-          <span class="stag">CI/CD</span>
-        </div>
+    </div>
+    <div class="card skill">
+      <p class="card-title">Data and Cloud</p>
+      <div class="skill-tags">
+        <span class="stag">Azure</span><span class="stag">AWS</span><span class="stag">Databricks</span><span class="stag">Snowflake</span><span class="stag">Tableau</span><span class="stag">Alteryx</span><span class="stag">CI/CD</span>
       </div>
+    </div>
   </div>
 
   <!-- RESEARCH -->
   <div class="section-label">Research</div>
-  <div class="research-grid">
-
-    <div class="paper">
-      <div class="paper-tag">CODE AI '24<br>B.Tech Thesis<br>DTU</div>
-      <div>
-        <p class="paper-title">Mental Health Assessment through Multi-Modal Data using AI</p>
-        <p class="paper-body">Hierarchical Attention Network combining transcript, audio, and video signals from the DAIC-WOZ clinical dataset to detect depression. Awarded an A+, the highest grade in the department.</p>
-      </div>
+  <div class="card-grid three">
+    <div class="card research">
+      <span class="paper-tag">CODE AI '24 · B.Tech Thesis, DTU</span>
+      <p class="card-title">Mental Health Assessment through Multi-Modal Data using AI</p>
+      <p class="card-body">Hierarchical Attention Network combining transcript, audio, and video signals from the DAIC-WOZ clinical dataset to detect depression. Awarded an A+, the highest grade in the department.</p>
     </div>
-
-    <div class="paper">
-      <div class="paper-tag">In-CACCT '24<br>Biometrics Lab<br>DTU</div>
-      <div>
-        <p class="paper-title">A Study on Robustness of NLP Models</p>
-        <p class="paper-body">Developed BEACOMP, an adversarial machine learning attack built with TextAttack, that dropped accuracy across five NLP models from 97.16% to 1.91%, exposing significant brittleness in widely-used pipelines.</p>
-      </div>
+    <div class="card research">
+      <span class="paper-tag">In-CACCT '24 · Biometrics Lab, DTU</span>
+      <p class="card-title">A Study on Robustness of NLP Models</p>
+      <p class="card-body">Developed BEACOMP, an adversarial machine learning attack built with TextAttack, that dropped accuracy across five NLP models from 97.16% to 1.91%, exposing significant brittleness in widely-used pipelines.</p>
     </div>
-
-    <div class="paper">
-      <div class="paper-tag">IATMSI '25<br>DSM, Delhi</div>
-      <div>
-        <p class="paper-title">Twitter Sentiment Analysis of the EV Industry in India using NLP</p>
-        <p class="paper-body">Used Tweepy and NLP sentiment models to map how Indians talk about EVs in real time, tracking perception across charging infrastructure, pricing, and range.</p>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- COMPETITIONS -->
-  <div class="section-label">Competitions</div>
-  <div class="research-grid">
-    <div class="paper">
-      <div class="paper-tag win">MIT, USA<br>2025</div>
-      <div>
-        <p class="paper-title">MIT Policy Hackathon, 1st place globally</p>
-        <p class="paper-body">Won first place among 100+ teams with an energy policy framework that cut homeowner payback from 25.4 to 18.8 years.</p>
-      </div>
-    </div>
-    <div class="paper">
-      <div class="paper-tag win">Microsoft and EO<br>2022</div>
-      <div>
-        <p class="paper-title">Microsoft Startup Weekend and Entrepreneurs’ Organization</p>
-        <p class="paper-body">1st runner-up at Startup Weekend DTU, and top 10 of 200 at the Entrepreneurs’ Organization Global Student Entrepreneur Awards.</p>
-      </div>
+    <div class="card research">
+      <span class="paper-tag">IATMSI '25 · DSM, Delhi</span>
+      <p class="card-title">Twitter Sentiment Analysis of the EV Industry in India using NLP</p>
+      <p class="card-body">Used Tweepy and NLP sentiment models to map how Indians talk about EVs in real time, tracking perception across charging infrastructure, pricing, and range.</p>
     </div>
   </div>
 
-  <!-- INTERESTS -->
-  <div class="section-label">Interests and community</div>
-  <div class="research-grid">
-    <div class="paper">
-      <div class="paper-tag interest">Performing arts</div>
-      <div>
-        <p class="paper-body">6 national-level and 15 state-level competitions in Indian classical dance and Djembe, a West African drum. Part of Bain’s dance crew and a former member of the DTU dance society.</p>
+  <!-- COMPETITIONS + INTERESTS -->
+  <div class="duo">
+    <div>
+      <div class="section-label">Competitions</div>
+      <div class="card-stack">
+        <div class="card win">
+          <span class="paper-tag win">MIT, USA · 2025</span>
+          <p class="card-title">MIT Policy Hackathon, 1st place globally</p>
+          <p class="card-body">Won first place among 100+ teams with an energy policy framework that cut homeowner payback from 25.4 to 18.8 years.</p>
+        </div>
+        <div class="card win">
+          <span class="paper-tag win">Microsoft and EO · 2022</span>
+          <p class="card-title">Microsoft Startup Weekend and Entrepreneurs’ Organization</p>
+          <p class="card-body">1st runner-up at Startup Weekend DTU, and top 10 of 200 at the Entrepreneurs’ Organization Global Student Entrepreneur Awards.</p>
+        </div>
       </div>
     </div>
-    <div class="paper">
-      <div class="paper-tag interest">Sport and civics</div>
-      <div>
-        <p class="paper-body">Represented my school in regional table tennis, and took part in the Youth Parliament program for 4 years.</p>
+    <div>
+      <div class="section-label">Interests and community</div>
+      <div class="card-stack">
+        <div class="card interest">
+          <span class="paper-tag interest">Performing arts</span>
+          <p class="card-body">6 national-level and 15 state-level competitions in Indian classical dance and Djembe, a West African drum. Part of Bain’s dance crew.</p>
+        </div>
+        <div class="card interest">
+          <span class="paper-tag interest">Sport and civics</span>
+          <p class="card-body">Represented my school in regional table tennis, and took part in the Youth Parliament program for 4 years.</p>
+        </div>
       </div>
     </div>
   </div>
